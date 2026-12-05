@@ -34,7 +34,9 @@ The PDF gives Session IV as 14:30 without repeating the day; its placement betwe
 
 `src/data/conference.ts` holds current dates, venue and session details. Page components render this content using existing styles and routes. FAQ answers summarize the current event. Update these facts and their Playwright assertions together.
 
-The user confirmed that the existing Subsplash link is already updated for 2027. Preserve the iframe and fallback link. Pricing and registration/refund deadlines were not supplied in the PDF, so the site directs visitors to the current form instead of showing 2026 prices or deadlines. No checkout or payment integration settings were changed.
+On December 4, 2026, the user replaced Subsplash with https://www.zeffy.com/en-US/ticketing/live-as-light and confirmed $40 early-bird registration through December 31, 2026, followed by $60 general registration starting January 1, 2027. `/register` displays both tiers, dates and venue, and opens Zeffy in a new tab from the primary registration button. The page identifies the provider and new-tab behavior, links to support, and asks attendees to review current pricing, deadlines and refund terms in the form. The previous iframe and fallback link are removed. Existing navigation still leads to `/register`.
+
+Pricing copy lives in `src/pages/Registration/Registration.tsx`; update its Playwright assertions whenever prices or dates change. Both tiers are informational and remain visible without automatic switching. Zeffy owns actual prices, ticket availability and payment processing; this website change does not configure or verify those settings. Refund terms and final registration deadlines remain in Zeffy. Test with `npm test -- --grep "registration page shows|registration opens"` and `npm run build`; popup navigation is intercepted in tests so no checkout transaction occurs.
 
 Portraits for Ivan Dzyuba and Andrey Sentsov are not supplied; initials and “Portrait coming soon” are shown. Existing portraits are retained only for Roman Balatskiy and Daniel Clark. No old church affiliations are presented as confirmed 2027 information.
 

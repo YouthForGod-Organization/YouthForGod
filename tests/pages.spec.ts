@@ -227,13 +227,47 @@ test.describe("Youth for God pages", () => {
     await expect(page.getByText(/same-day registration remains \$60|March 31st|Thursday, May 21/i)).toHaveCount(0);
   });
 
-  test("registration page shows current event details", async ({ page }) => {
+  test("registration page shows event details and Zeffy pricing", async ({ page }, testInfo) => {
     await page.goto(routes.registration, { waitUntil: "domcontentloaded" });
     await expect(page.getByRole("heading", { name: /Secure Your Spot/i })).toBeVisible();
     await expect(page.getByText("May 28 – 29, 2027", { exact: true })).toBeVisible();
     await expect(page.getByText(/Bible Baptist Church, Citrus Heights/)).toBeVisible();
     await expect(page.getByText(/Thursday, May 21/)).toHaveCount(0);
-    await expect(page.locator('iframe[title*="Registration"]')).toHaveAttribute("src", "https://subsplash.com/bbc-ca/lb/ev/+pn3qtnr/register");
+    const registration = page.getByRole("region", { name: "Conference registration" });
+    const earlyBird = registration.getByRole("article", { name: "Early bird" });
+    await expect(earlyBird.getByText("$40", { exact: true })).toBeVisible();
+    await expect(earlyBird.getByText("Through December 31, 2026")).toBeVisible();
+    const general = registration.getByRole("article", { name: "General registration" });
+    await expect(general.getByText("$60", { exact: true })).toBeVisible();
+    await expect(general.getByText("Starting January 1, 2027")).toBeVisible();
+    await expect(registration.getByText("Registration and payment handled by Zeffy. Opens in a new tab.")).toBeVisible();
+    await expect(registration.getByText(/Please review current pricing, registration deadlines and refund terms/)).toBeVisible();
+    await expect(registration.getByRole("link", { name: "contact@youth4god.org" })).toHaveAttribute("href", "mailto:contact@youth4god.org");
+    await expect(page.locator("iframe")).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    if (process.env.YFG_CAPTURE_SCREENSHOTS === "true") {
+      await page.screenshot({ path: testInfo.outputPath("registration.png"), fullPage: true });
+    }
+  });
+
+  test("registration opens Zeffy in a new tab and keeps event details available", async ({ page, context }) => {
+    const checkoutUrl = "https://www.zeffy.com/en-US/ticketing/live-as-light";
+    await context.route("https://www.zeffy.com/**", (route) => route.fulfill({
+      contentType: "text/html",
+      body: "<title>Zeffy test destination</title>",
+    }));
+    await page.goto(routes.registration);
+    const register = page.getByRole("link", { name: "Register on Zeffy", exact: true });
+    await expect(register).toHaveAttribute("href", checkoutUrl);
+    await expect(register).toHaveAttribute("target", "_blank");
+    await expect(register).toHaveAttribute("rel", "noopener noreferrer");
+    const popupPromise = page.waitForEvent("popup");
+    await register.click();
+    const popup = await popupPromise;
+    await expect(popup).toHaveURL(checkoutUrl);
+    await expect(page).toHaveURL(/\/register$/);
+    await expect(page.getByRole("heading", { name: /Secure Your Spot/i })).toBeVisible();
+    await popup.close();
   });
 
   test("shared footer keeps quick links and support contact available on interior pages", async ({ page }) => {

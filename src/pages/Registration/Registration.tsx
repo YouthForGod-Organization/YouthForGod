@@ -1,4 +1,4 @@
-// Summarizes registration details and embeds the hosted event checkout flow.
+// Summarizes registration prices and links to the hosted Zeffy checkout.
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import { conference } from "../../data/conference";
@@ -7,23 +7,6 @@ import "./Registration.scss";
 const eventHighlights = [
   { label: "Dates", value: conference.dates },
   { label: "Location", value: conference.location },
-];
-
-const supportItems = [
-  {
-    title: "Group Registration",
-    description:
-      "Register your entire youth group or ministry team in one session.",
-  },
-  {
-    title: "Payment Options",
-    description:
-      "Secure checkout managed by Subsplash. Single and group payments accepted.",
-  },
-  {
-    title: "Need Help?",
-    description: "Email contact@youth4god.org for support.",
-  },
 ];
 
 export function RegistrationPage() {
@@ -48,33 +31,41 @@ export function RegistrationPage() {
           </div>
         </section>
 
-        <section className="registration__form">
+        <section className="registration__checkout" aria-labelledby="registration-heading">
           <div className="container">
+            <h2 id="registration-heading">Conference registration</h2>
+            <div className="registration__pricing">
+              <article className="registration__price-card" aria-labelledby="early-bird-heading">
+                <h3 id="early-bird-heading">Early bird</h3>
+                <p className="registration__price">$40</p>
+                <p>Through December 31, 2026</p>
+              </article>
+              <article className="registration__price-card" aria-labelledby="general-heading">
+                <h3 id="general-heading">General registration</h3>
+                <p className="registration__price">$60</p>
+                <p>Starting January 1, 2027</p>
+              </article>
+            </div>
+            <div className="registration__action">
+              <a
+                className="registration__button"
+                href="https://www.zeffy.com/en-US/ticketing/live-as-light"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-describedby="registration-provider-note"
+              >
+                Register on Zeffy <span aria-hidden="true">↗</span>
+              </a>
+              <p id="registration-provider-note">
+                Registration and payment handled by Zeffy. Opens in a new tab.
+              </p>
+            </div>
             <p className="registration__refund-disclaimer">
               Please review current pricing, registration deadlines and refund terms in the registration form.
             </p>
-            <div className="registration__frame-wrapper">
-              <iframe
-                title="Youth for God Conference Registration"
-                src="https://subsplash.com/bbc-ca/lb/ev/+pn3qtnr/register"
-                loading="lazy"
-                allow="payment"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
-            <div className="registration__fallback">
-              <p className="registration__fallback-text">
-                Having technical issues with registration?
-              </p>
-              <a
-                className="registration__fallback-button"
-                href="https://subsplash.com/bbc-ca/lb/ev/+pn3qtnr/register"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Click here to register in a new tab
-              </a>
-            </div>
+            <p className="registration__support">
+              Need help? Email <a href="mailto:contact@youth4god.org">contact@youth4god.org</a>.
+            </p>
           </div>
         </section>
       </main>

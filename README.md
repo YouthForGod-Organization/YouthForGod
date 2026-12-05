@@ -17,7 +17,7 @@ Youth for God is a React single-page conference site for the 2027 “Living as t
 - `/schedule` renders the Friday/Saturday schedule with times and session titles.
 - `/speakers` temporarily redirects to `/` in all builds and has no navigation or footer links. Its source and assets are preserved.
 - `/faq` renders current attendee guidance and support links.
-- `/register` renders 2027 dates and venue with the hosted registration iframe.
+- `/register` renders 2027 dates, venue and pricing with a button opening Zeffy registration in a new tab.
 
 ## Page Availability
 
@@ -80,9 +80,9 @@ Run `npm test -- --grep 'Conference photo gallery|redesigned pages'` to check gr
 
 ## Visual Design
 
-The November 2026 redesign follows the supplied **Y4G Site v2** mockup: oversized Montserrat headings, Open Sans body copy, cream mastheads, selective thin dividers and square controls, gray-brown accents and natural-color speaker portraits and grayscale media imagery. Original logos, page ordering and full footer information remain in place. Current conference copy follows the 2027 PDF. Both schedule days stay visible; FAQ disclosures, media links and the hosted registration flow retain their existing behavior. The home page opens directly with the Living as the Light artwork; the previous introductory heading, date block and View Media CTA have been removed. Media remains available through the navigation and footer.
+The November 2026 redesign follows the supplied **Y4G Site v2** mockup: oversized Montserrat headings, Open Sans body copy, cream mastheads, selective thin dividers and square controls, gray-brown accents and natural-color speaker portraits and grayscale media imagery. Original logos, page ordering and full footer information remain in place. Current conference copy follows the 2027 PDF. Both schedule days stay visible; FAQ disclosures and media links retain their existing behavior. Registration now links to hosted Zeffy checkout in a new tab. The home page opens directly with the Living as the Light artwork; the previous introductory heading, date block and View Media CTA have been removed. Media remains available through the navigation and footer.
 
-Thin 1px warm-gray dividers separate the navigation, schedule day headings/rows, speaker rows and FAQ entries. Media cards, the promo video and the registration form have matching 1px frames. Additional lines separate interior mastheads, the home information/scripture blocks and footer copyright. Controls retain their existing styling. Media links have no underline. Keyboard-only focus indicators remain visible.
+Thin 1px warm-gray dividers separate the navigation, schedule day headings/rows, speaker rows and FAQ entries. Media cards, the promo video and the registration pricing cards have matching 1px frames. Additional lines separate interior mastheads, the home information/scripture blocks and footer copyright. Controls retain their existing styling. Media links have no underline. Keyboard-only focus indicators remain visible.
 
 Shared colors and spacing live in `src/styles/_variables.scss`. Interior mastheads use the `styles` mixin in `src/styles/_page-hero.scss`; each page imports it from its own stylesheet. Page-specific layouts remain in their component Sass files. Add mobile styles first and extend them with `min-width` queries. The full desktop navigation starts at 1024px so links do not crowd the logo on tablets. Below that breakpoint, a transparent, borderless 48px hamburger button with no visible text opens a full-screen white native dialog covering the page and navbar. It contains large link targets, a highlighted current page, a clear registration action and an icon-only close button. Selecting a link, pressing Escape or using the close button dismisses the menu. The dialog contains keyboard focus, locks background scrolling and restores focus to the hamburger on dismissal. Entering the desktop layout closes it. Navigation state is exposed through `aria-expanded` and `aria-controls`.
 
@@ -99,7 +99,9 @@ The home hero artwork is `public/living-as-the-light-hero.jpg`, a 2400×1349 JPE
 
 ## Conference Content
 
-See [2027 conference content](docs/conference-2027.md) for the source, full schedule, registration confirmation and outstanding speaker portraits. Current dates, venue, sermon summaries and scripture references live in `src/data/conference.ts`. The existing Subsplash link is confirmed by the user for 2027; visitors should use the form for current pricing and refund terms.
+See [2027 conference content](docs/conference-2027.md) for the source, full schedule, registration confirmation and outstanding speaker portraits. Current dates, venue, sermon summaries and scripture references live in `src/data/conference.ts`. Registration uses the user-supplied [Zeffy form](https://www.zeffy.com/en-US/ticketing/live-as-light). The registration page shows $40 early-bird pricing through December 31, 2026 and $60 general registration starting January 1, 2027. The prominent “Register on Zeffy” link opens a new tab with `noopener noreferrer`, accompanied by provider/new-tab guidance, a reminder to review form terms and a support email. The previous Subsplash iframe and fallback are removed.
+
+Prices and dates are informational copy in `src/pages/Registration/Registration.tsx`; both tiers remain visible, and Zeffy controls actual checkout pricing and availability. Changing the website does not configure Zeffy ticket prices or sale dates. Update the component and registration assertions together when details change. Cards stack on mobile and display side by side at 768px and above. Run `npm test -- --grep "registration page shows|registration opens"` to verify prices, dates, support, viewport fit and new-tab navigation on desktop and mobile. The navigation test intercepts Zeffy locally and does not submit or test a real payment. Add `YFG_CAPTURE_SCREENSHOTS=true` for registration screenshots; run `npm run build` for production validation.
 
 Schedule rows display times and titles only. Detailed teaching notes remain in `src/data/conference.ts` for reference and are not rendered below each session.
 
@@ -114,6 +116,6 @@ Schedule rows display times and titles only. Detailed teaching notes remain in `
 | `#8396BA` | Reserved blue accent; not used for large page backgrounds |
 | `#8A96A8` | Media placeholder surfaces |
 
-Semantic tokens in `src/styles/_variables.scss` own the palette. Interior page mastheads use `#FFFBDD`. Speaker image areas use neutral backgrounds with unfiltered photos. Dark text is used on smaller blue/gray-yellow surfaces; cream text is used on brown buttons and footer. The artwork, content and layouts are unchanged. The externally hosted registration form controls its own internal colors.
+Semantic tokens in `src/styles/_variables.scss` own the palette. Interior page mastheads use `#FFFBDD`. Speaker image areas use neutral backgrounds with unfiltered photos. Dark text is used on smaller blue/gray-yellow surfaces; cream text is used on brown buttons and footer. The artwork, content and layouts are unchanged. Zeffy controls its hosted checkout appearance; local pricing cards use the shared cream and brown palette.
 
 Desktop navbar links use text-only brown hover, focus and active states on white, without a background fill. Mobile links use a cream background for these states. The Register button retains its brown background on hover.
