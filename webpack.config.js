@@ -48,7 +48,7 @@ module.exports = {
   plugins: [
     new HtmlWebpackPlugin({
       template: path.resolve(__dirname, "public/index.html"),
-      favicon: path.resolve(__dirname, "public/faviconBlack.png"),
+      favicon: path.resolve(__dirname, "public/favicon-2027.png"),
     }),
     new CopyWebpackPlugin({
       patterns: [

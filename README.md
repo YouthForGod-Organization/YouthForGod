@@ -33,6 +33,18 @@ To restore Speakers later, re-add its import and route in `src/routes/AppRoutes.
 - `public` contains the HTML shell and static assets that must keep their public paths.
 - `tests` contains Playwright coverage for the routed user experience.
 
+## Link Sharing and Icons
+
+`public/index.html` supplies site-wide Open Graph and Twitter summary metadata directly in the initial HTML, so sharing crawlers do not need to run React. Shared links advertise **Live as Light**, **May 28–29, 2027 · Citrus Heights, CA**, and the absolute image URL `https://youth4god.org/share-logo-2027.png`. The square image keeps the standalone mark legible in small previews. Individual apps choose their preview layout; metadata does not guarantee an identical card in every app.
+
+- `public/share-logo-2027.png`: opaque 1024×1024 cream/brown sharing image.
+- `public/apple-touch-icon-2027.png`: matching 180×180 Apple touch/fallback icon.
+- `public/favicon-2027.png`: matching 32×32 browser favicon, also configured in `webpack.config.js` so the injected icon agrees with the HTML.
+
+These assets were created with the built-in imagegen tool using `public/WhiteTransparentLogo.png` as the reference, then resized with macOS `sips`. The prompt requests the existing arch-and-cross mark in brown `#736738` on opaque cream `#FFFBDD`, centered with generous padding and no text, shadows or added symbols. Original logo and favicon sources remain untouched. The full prompt is recorded in the sharing task plan. This is a generated interpretation of the existing mark; the main website branding still uses its original asset.
+
+When updating the preview, edit the static metadata and these assets together. Use a new image filename for a new version and update every image/icon reference and test expectation. Keep absolute HTTPS URLs, PNG MIME type, dimensions and descriptive alternative text accurate. All routes currently share the same conference preview. Test with `npm test -- --grep 'sharing preview'` and `npm run build`; the test checks raw HTML, asset responses, PNG dimensions and opaque RGB format. Deploy the build before testing a new share from the public website. Existing messages and cached previews may retain the old image until the sharing app refreshes them; the repository cannot force a remote cache refresh.
+
 ## Local Development
 
 ```bash
@@ -84,7 +96,7 @@ The November 2026 redesign follows the supplied **Y4G Site v2** mockup: oversize
 
 Thin 1px warm-gray dividers separate the navigation, schedule day headings/rows, speaker rows and FAQ entries. Media cards, the promo video and the registration pricing cards have matching 1px frames. Additional lines separate interior mastheads, the home information/scripture blocks and footer copyright. Controls retain their existing styling. Media links have no underline. Keyboard-only focus indicators remain visible.
 
-Shared colors and spacing live in `src/styles/_variables.scss`. Interior mastheads use the `styles` mixin in `src/styles/_page-hero.scss`; each page imports it from its own stylesheet. Page-specific layouts remain in their component Sass files. Add mobile styles first and extend them with `min-width` queries. The full desktop navigation starts at 1024px so links do not crowd the logo on tablets. Below that breakpoint, a transparent, borderless 48px hamburger button with no visible text opens a full-screen white native dialog covering the page and navbar. It contains large link targets, a highlighted current page, a clear registration action and an icon-only close button. Selecting a link, pressing Escape or using the close button dismisses the menu. The dialog contains keyboard focus, locks background scrolling and restores focus to the hamburger on dismissal. Entering the desktop layout closes it. Navigation state is exposed through `aria-expanded` and `aria-controls`.
+Shared colors and spacing live in `src/styles/_variables.scss`. Interior mastheads use the `styles` mixin in `src/styles/_page-hero.scss`; each page imports it from its own stylesheet. Page-specific layouts remain in their component Sass files. Add mobile styles first and extend them with `min-width` queries. The full desktop navigation starts at 1024px so links do not crowd the logo on tablets. Below that breakpoint, a transparent, borderless 48px hamburger button with no visible text opens a full-screen white native dialog covering the page and navbar. It contains large link targets, a highlighted current page, a clear registration action and an icon-only close button. Selecting a link, pressing Escape or using the close button dismisses the menu. The dialog contains keyboard focus, locks background scrolling and restores focus to the hamburger on dismissal. Entering the desktop layout closes it. Navigation state is exposed through `aria-expanded` and `aria-controls`. The dialog tracks pointer versus keyboard interaction so Safari does not draw the Close focus outline after a tap; keyboard opening and subsequent keyboard navigation preserve visible focus indicators. Focus still begins on Close and returns to the hamburger after dismissal. Registration arrows in the navigation and Zeffy button are decorative inline SVGs using `currentColor`, avoiding iOS emoji substitution for Unicode arrows. Keep these icons out of accessible link names with `aria-hidden="true"`. Run `npm test -- --grep "navigation|registration|redesigned pages"` for touch/keyboard focus, icon, route, checkout and responsive regression coverage.
 
 Run `npm start` to preview locally. Validate all public pages:
 

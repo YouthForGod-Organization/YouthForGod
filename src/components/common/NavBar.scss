@@ -62,6 +62,12 @@
   outline-offset: 3px;
 }
 
+// Safari may mark the dialog's initial focus as focus-visible after a tap.
+// Keep focus on Close, but show its outline only during keyboard interaction.
+.nav__mobile-panel[data-keyboard-navigation="false"] .nav__close:focus-visible {
+  outline: none;
+}
+
 .nav__menu {
   display: none;
 }
@@ -141,7 +147,9 @@
 }
 
 .nav__cta-arrow {
-  font-size: 1.25rem;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
 }
 
 .nav__cta:hover, .nav__cta:focus-visible {
