@@ -409,6 +409,7 @@ test("mobile navigation opens and closes after following a link", async ({ page,
   await page.locator("header").getByRole("link", { name: "Media", exact: true }).click();
   await expect(page).toHaveURL(/\/media$/);
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(toggle).toHaveCSS("outline-style", "none");
 });
 
 test("mobile navigation keeps keyboard focus visible and uses a vector registration arrow", async ({ page }) => {
@@ -426,6 +427,7 @@ test("mobile navigation keeps keyboard focus visible and uses a vector registrat
   await expect(register).not.toContainText("↗");
   await page.keyboard.press("Escape");
   await expect(toggle).toBeFocused();
+  await expect(toggle).toHaveCSS("outline-style", "solid");
   await toggle.click();
   await expect(close).toBeFocused();
   await expect(close).toHaveCSS("outline-style", "none");
@@ -474,4 +476,13 @@ test("mobile navigation fills the screen and closes with Escape or its close but
   await expect(toggle).toBeFocused();
   await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
   await expect(toggle).toHaveText("");
+  await expect(toggle).toHaveCSS("outline-style", "none");
+  // Keyboard input outside the header must restore the trigger's focus ring.
+  if (process.env.YFG_CAPTURE_SCREENSHOTS === "true") {
+    await page.locator("header").screenshot({ path: testInfo.outputPath("mobile-toggle-after-touch.png") });
+  }
+  await page.getByRole("heading", { level: 2 }).first().click();
+  await page.keyboard.press("ArrowDown");
+  await toggle.focus();
+  await expect(toggle).toHaveCSS("outline-style", "solid");
 });

@@ -39,8 +39,19 @@ export function NavBar() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const [isOpen, setIsOpen] = useState(false);
-  const [isKeyboardNavigation, setIsKeyboardNavigation] = useState(false);
+  const [isKeyboardNavigation, setIsKeyboardNavigation] = useState(true);
   const closeMenu = () => setIsOpen(false);
+
+  useEffect(() => {
+    const useKeyboard = () => setIsKeyboardNavigation(true);
+    const usePointer = () => setIsKeyboardNavigation(false);
+    document.addEventListener("keydown", useKeyboard, true);
+    document.addEventListener("pointerdown", usePointer, true);
+    return () => {
+      document.removeEventListener("keydown", useKeyboard, true);
+      document.removeEventListener("pointerdown", usePointer, true);
+    };
+  }, []);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -64,7 +75,7 @@ export function NavBar() {
   }, []);
 
   return (
-    <header className="nav">
+    <header className="nav" data-keyboard-navigation={isKeyboardNavigation}>
       <div className="nav__inner">
         <div className="nav__brand">
           <Link to="/" className="nav__logo" onClick={closeMenu}>
@@ -98,15 +109,12 @@ export function NavBar() {
         ref={dialogRef}
         className="nav__mobile-panel"
         aria-label="Site navigation"
-        data-keyboard-navigation={isKeyboardNavigation}
         onKeyDownCapture={(event) => {
-          setIsKeyboardNavigation(true);
           if (event.key === "Escape") {
             event.preventDefault();
             closeMenu();
           }
         }}
-        onPointerDownCapture={() => setIsKeyboardNavigation(false)}
         onClose={() => {
           closeMenu();
           toggleRef.current?.focus();
