@@ -41,8 +41,8 @@ export function Landing() {
           <picture className="yfg-hero__media">
             <source
               media="(max-width: 767px)"
-              srcSet="/living-as-the-light-hero-mobile.jpg"
-              width={1080}
+              srcSet="/living-as-the-light-hero-mobile-v2.jpg"
+              width={1079}
               height={1920}
             />
             <img

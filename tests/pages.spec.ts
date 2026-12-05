@@ -19,7 +19,7 @@ const conferenceRouteHeadings = [
 ];
 
 test.describe("Youth for God pages", () => {
-  test("landing page opens with artwork and retains promo media", async ({ page, isMobile }) => {
+  test("landing page opens with artwork and retains promo media", async ({ page, isMobile }, testInfo) => {
     await page.goto(routes.landing);
 
     await expect(page.locator("#home.yfg-hero")).toBeVisible();
@@ -27,10 +27,13 @@ test.describe("Youth for God pages", () => {
     await expect(artwork).toBeVisible();
     await expect.poll(() => artwork.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
     await expect.poll(() => artwork.evaluate((img: HTMLImageElement) => img.currentSrc)).toContain(
-      isMobile ? "/living-as-the-light-hero-mobile.jpg" : "/living-as-the-light-hero.jpg"
+      isMobile ? "/living-as-the-light-hero-mobile-v2.jpg" : "/living-as-the-light-hero.jpg"
     );
     const artworkBox = await artwork.boundingBox();
     expect(artworkBox!.width / artworkBox!.height).toBeCloseTo(isMobile ? 9 / 16 : 16 / 9, 2);
+    if (process.env.YFG_CAPTURE_SCREENSHOTS === "true") {
+      await artwork.screenshot({ path: testInfo.outputPath("hero-artwork.png"), style: "header { visibility: hidden; }" });
+    }
     await expect(page.locator(".yfg-hero__intro")).toHaveCount(0);
     await expect(page.locator(".yfg-hero").getByRole("link", { name: /View Media/i })).toHaveCount(0);
     await expect(page.getByLabel(/Youth for God promo video/i)).toBeVisible();
