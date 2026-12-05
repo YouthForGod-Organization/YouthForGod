@@ -1,6 +1,6 @@
 # Conference 2027
 
-Source: the user-supplied two-page `YouthForGod_2027.pdf`. Desktop artwork: `Living as the Light-2 2.png` (“Live as Light”); mobile artwork: `Living as the Light-3.png`. The public theme is **Living as the Light**, centered on Ephesians 5:8. At the user's request, the FAQ now reads: “Living as the Light. Explore what it means to be light in the Lord and walk as children of light (Ephesians 5:8).” The original PDF teaching phrase remains in the source data for reference but is omitted from this public answer.
+Source: the user-supplied two-page `YouthForGod_2027.pdf`. Desktop artwork: `Living as the Light-2 2.png` (“Live as Light”); mobile artwork: the newly supplied `1.PNG` (“Live as Light”, December 4, 2026), replacing `Living as the Light-3.png`. The public theme is **Living as the Light**, centered on Ephesians 5:8. At the user's request, the FAQ now reads: “Living as the Light. Explore what it means to be light in the Lord and walk as children of light (Ephesians 5:8).” The original PDF teaching phrase remains in the source data for reference but is omitted from this public answer.
 
 ## Temporary Speakers visibility
 
@@ -40,7 +40,7 @@ Pricing copy lives in `src/pages/Registration/Registration.tsx`; update its Play
 
 Portraits for Ivan Dzyuba and Andrey Sentsov are not supplied; initials and “Portrait coming soon” are shown. Existing portraits are retained only for Roman Balatskiy and Daniel Clark. No old church affiliations are presented as confirmed 2027 information.
 
-The media page remains the 2026 recording archive. The home promo now uses the supplied `Y4G Eng Official v4.mp4`, optimized to a 1080p H.264/AAC MP4 at `src/assets/y4g-2027-promo.mp4` with a centered play button on a black background before playback; the former logo/title overlay has been removed. Both the routed Landing and the unrouted HomePage prototype reference this file. See README.md for encoding and playback-test instructions. Original logos and footer contact details remain unchanged. The supplied 2027 hero uses portrait artwork below 768px and landscape artwork at 768px and above. The HTML shell preloads only the applicable image.
+The media page remains the 2026 recording archive. The home promo now uses the supplied `Y4G Eng Official v4.mp4`, optimized to a 1080p H.264/AAC MP4 at `src/assets/y4g-2027-promo.mp4` with a centered play button on a black background before playback; the former logo/title overlay has been removed. Both the routed Landing and the unrouted HomePage prototype reference this file. See README.md for encoding and playback-test instructions. Original logos and footer contact details remain unchanged. The supplied 2027 hero uses portrait artwork below 768px and landscape artwork at 768px and above. The HTML shell preloads only the applicable image. Mobile now uses `public/living-as-the-light-hero-mobile-v2.jpg`, a 1079×1920 JPEG prepared from `1.PNG` without cropping; the desktop image is unchanged. See README for the conversion and verification commands.
 
 ## Landing photo gallery
 
