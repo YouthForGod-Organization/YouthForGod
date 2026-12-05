@@ -261,6 +261,8 @@ test.describe("Youth for God pages", () => {
     await expect(register).toHaveAttribute("href", checkoutUrl);
     await expect(register).toHaveAttribute("target", "_blank");
     await expect(register).toHaveAttribute("rel", "noopener noreferrer");
+    await expect(register.locator("svg")).toHaveAttribute("aria-hidden", "true");
+    await expect(register).not.toContainText("↗");
     const popupPromise = page.waitForEvent("popup");
     await register.click();
     const popup = await popupPromise;
@@ -409,6 +411,29 @@ test("mobile navigation opens and closes after following a link", async ({ page,
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
 });
 
+test("mobile navigation keeps keyboard focus visible and uses a vector registration arrow", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/register", { waitUntil: "domcontentloaded" });
+  const toggle = page.getByRole("button", { name: "Toggle menu" });
+  await toggle.focus();
+  await page.keyboard.press("Enter");
+  const dialog = page.getByRole("dialog", { name: "Site navigation" });
+  const close = dialog.getByRole("button", { name: "Close menu" });
+  await expect(close).toBeFocused();
+  await expect(close).toHaveCSS("outline-style", "solid");
+  const register = dialog.getByRole("link", { name: "Register", exact: true });
+  await expect(register.locator("svg")).toHaveAttribute("aria-hidden", "true");
+  await expect(register).not.toContainText("↗");
+  await page.keyboard.press("Escape");
+  await expect(toggle).toBeFocused();
+  await toggle.click();
+  await expect(close).toBeFocused();
+  await expect(close).toHaveCSS("outline-style", "none");
+  await page.keyboard.press("ArrowDown");
+  await expect(close).toBeFocused();
+  await expect(close).toHaveCSS("outline-style", "solid");
+});
+
 test("mobile navigation fills the screen and closes with Escape or its close button", async ({ page, isMobile }, testInfo) => {
   test.skip(!isMobile, "Mobile menu only");
   await page.goto("/");
@@ -432,6 +457,7 @@ test("mobile navigation fills the screen and closes with Escape or its close but
   expect(bounds!.width).toBe(page.viewportSize()!.width);
   expect(bounds!.height).toBe(page.viewportSize()!.height);
   await expect(dialog.getByRole("button", { name: "Close menu" })).toBeFocused();
+  await expect(dialog.getByRole("button", { name: "Close menu" })).toHaveCSS("outline-style", "none");
   await expect(page.locator("body")).toHaveCSS("overflow", "hidden");
   await expect(menu.getByRole("link", { name: "Home", exact: true })).toHaveAttribute("aria-current", "page");
   if (process.env.YFG_CAPTURE_SCREENSHOTS === "true") {

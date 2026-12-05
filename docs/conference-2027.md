@@ -1,6 +1,6 @@
 # Conference 2027
 
-Source: the user-supplied two-page `YouthForGod_2027.pdf`. Desktop artwork: `Living as the Light-2 2.png` (“Live as Light”); mobile artwork: `Living as the Light-3.png`. The website combines the artwork title, **Living as the Light**, with the PDF teaching theme, **You – a lit’L Christian?**, meaning “you are light in the Lord.” The main reference is Ephesians 5:8.
+Source: the user-supplied two-page `YouthForGod_2027.pdf`. Desktop artwork: `Living as the Light-2 2.png` (“Live as Light”); mobile artwork: `Living as the Light-3.png`. The public theme is **Living as the Light**, centered on Ephesians 5:8. At the user's request, the FAQ now reads: “Living as the Light. Explore what it means to be light in the Lord and walk as children of light (Ephesians 5:8).” The original PDF teaching phrase remains in the source data for reference but is omitted from this public answer.
 
 ## Temporary Speakers visibility
 

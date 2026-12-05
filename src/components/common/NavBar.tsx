@@ -26,7 +26,10 @@ function NavigationLinks({ closeMenu }: { closeMenu: () => void }) {
         </NavLink>
       ))}
       <Link className="nav__cta" to="/register" onClick={closeMenu}>
-        Register <span className="nav__cta-arrow" aria-hidden="true">↗</span>
+        Register
+        <svg className="nav__cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true" focusable="false">
+          <path d="M5 19 19 5M5 5h14v14" />
+        </svg>
       </Link>
     </>
   );
@@ -34,7 +37,9 @@ function NavigationLinks({ closeMenu }: { closeMenu: () => void }) {
 
 export function NavBar() {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const [isOpen, setIsOpen] = useState(false);
+  const [isKeyboardNavigation, setIsKeyboardNavigation] = useState(false);
   const closeMenu = () => setIsOpen(false);
 
   useEffect(() => {
@@ -66,12 +71,14 @@ export function NavBar() {
             <img src={logo} alt="Youth for God" />
           </Link>
           <button
+            ref={toggleRef}
             type="button"
             className="nav__toggle"
             aria-label="Toggle menu"
             aria-controls="primary-navigation"
             aria-expanded={isOpen}
             onClick={(event) => {
+              setIsKeyboardNavigation(event.detail === 0);
               event.currentTarget.focus();
               setIsOpen(true);
             }}
@@ -87,7 +94,24 @@ export function NavBar() {
           <NavigationLinks closeMenu={closeMenu} />
         </nav>
       </div>
-      <dialog ref={dialogRef} className="nav__mobile-panel" aria-label="Site navigation" onClose={closeMenu}>
+      <dialog
+        ref={dialogRef}
+        className="nav__mobile-panel"
+        aria-label="Site navigation"
+        data-keyboard-navigation={isKeyboardNavigation}
+        onKeyDownCapture={(event) => {
+          setIsKeyboardNavigation(true);
+          if (event.key === "Escape") {
+            event.preventDefault();
+            closeMenu();
+          }
+        }}
+        onPointerDownCapture={() => setIsKeyboardNavigation(false)}
+        onClose={() => {
+          closeMenu();
+          toggleRef.current?.focus();
+        }}
+      >
         <div className="nav__mobile-content">
           <div className="nav__mobile-top">
             <button type="button" className="nav__close" aria-label="Close menu" onClick={closeMenu}>
