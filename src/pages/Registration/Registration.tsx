@@ -54,7 +54,10 @@ export function RegistrationPage() {
                 rel="noopener noreferrer"
                 aria-describedby="registration-provider-note"
               >
-                Register on Zeffy <span aria-hidden="true">↗</span>
+                Register on Zeffy
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true" focusable="false">
+                  <path d="M5 19 19 5M5 5h14v14" />
+                </svg>
               </a>
               <p id="registration-provider-note">
                 Registration and payment handled by Zeffy. Opens in a new tab.

@@ -15,7 +15,7 @@ const faqs: { question: string; answer: ReactNode }[] = [
   },
   {
     question: "What is the conference theme?",
-    answer: "Living as the Light. The teaching theme, ‘You – a lit’L Christian?’, asks what it means to be light in the Lord and walk as children of light (Ephesians 5:8).",
+    answer: "Living as the Light. Explore what it means to be light in the Lord and walk as children of light (Ephesians 5:8).",
   },
   {
     question: "How do I register, and what does it cost?",
