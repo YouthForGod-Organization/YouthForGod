@@ -64,6 +64,12 @@ Playwright starts a preview server on port `4173` and exercises the current rout
 
 For MP4 playback coverage, use installed Google Chrome: `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npm test`. The default bundled Chromium may lack H.264/AAC codecs; in that case only the decoding test skips, while player configuration tests still run. The optional channel override affects tests only. Playback coverage verifies the supplied video's duration, 1080p dimensions, playback progress and play-button dismissal.
 
+## Home Registration Button
+
+The homepage conference summary (`#info`) always includes a dark filled **Register Now** link beneath the venue, so visitors can register without opening navigation. It leads to the existing `/register` page with pricing and Zeffy checkout. The button spans the content width below 768px and fits its label on larger screens, with a 56px minimum height, decorative SVG arrow and shared visible keyboard focus. It stays in the section's normal document flow.
+
+Maintain the link and responsive styles in `src/pages/Landing.tsx` and `src/pages/Landing.scss`. Run `npm test -- --grep 'home conference summary'` to verify desktop keyboard activation, mobile tapping, target size and viewport fit. Add `YFG_CAPTURE_SCREENSHOTS=true` for summary screenshots; run `npm run build` to verify bundling.
+
 ## Promo Video
 
 Both `Landing.tsx` (the live `/` route) and `HomePage.tsx` (an unrouted prototype) use `src/assets/y4g-2027-promo.mp4`, derived from the supplied `Y4G Eng Official v4.mp4`. The original 4K, 30 fps, 57-second export is approximately 172 MiB; the web copy is 19.9 MiB at 1920×1080. It uses H.264/yuv420p with the original AAC audio and faststart metadata. Players use native controls, inline mobile playback and metadata-only preloading, with no autoplay. The landing player starts on a black background with a centered, keyboard-accessible play button. Its previous logo/title overlay is removed; the button disappears on playback, and rejected playback displays a message while keeping native controls available. Old 2026 video assets remain in the repository but are no longer bundled into the landing page.

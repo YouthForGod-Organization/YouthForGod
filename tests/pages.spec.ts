@@ -41,6 +41,39 @@ test.describe("Youth for God pages", () => {
     await expect(page.getByRole("heading", { name: "Youth For God Conference 2027" })).toBeVisible();
   });
 
+  test("home conference summary offers prominent registration", async ({ page, isMobile }, testInfo) => {
+    await page.goto(routes.landing);
+    const summary = page.locator("#info");
+    const register = summary.getByRole("link", { name: "Register Now", exact: true });
+    await expect(register).toBeVisible();
+    await expect(register).toHaveAttribute("href", routes.registration);
+    await register.scrollIntoViewIfNeeded();
+    await expect(register).toBeInViewport();
+    const bounds = await register.boundingBox();
+    expect(bounds!.height).toBeGreaterThanOrEqual(48);
+    expect(bounds!.x).toBeGreaterThanOrEqual(0);
+    expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+    if (isMobile) {
+      const details = await summary.locator(".yfg-lead").boundingBox();
+      expect(bounds!.width).toBeCloseTo(details!.width, 0);
+    }
+    if (process.env.YFG_CAPTURE_SCREENSHOTS === "true") {
+      await summary.screenshot({ path: testInfo.outputPath("conference-summary.png"), style: "header { visibility: hidden; }" });
+    }
+    if (isMobile) {
+      await register.tap();
+    } else {
+      await register.focus();
+      await page.keyboard.press("Tab");
+      await page.keyboard.press("Shift+Tab");
+      await expect(register).toBeFocused();
+      await expect(register).toHaveCSS("outline-style", "solid");
+      await page.keyboard.press("Enter");
+    }
+    await expect(page).toHaveURL(/\/register$/);
+    await expect(page.getByRole("heading", { name: /Secure Your Spot/i })).toBeVisible();
+  });
+
   test("home promo offers the current conference video on demand", async ({ page }) => {
     await page.goto(routes.landing);
 

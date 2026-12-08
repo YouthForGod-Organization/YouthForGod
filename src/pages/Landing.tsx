@@ -1,5 +1,6 @@
 // Presents the conference hero, promo media, and core event message on the home route.
 import { useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { PhotoGallery } from "../components/PhotoGallery";
@@ -107,6 +108,12 @@ export function Landing() {
             <div className="yfg-lead">
               <p><strong>Living as the Light</strong> · {conference.dates}</p>
               <p>{conference.location}</p>
+              <Link className="yfg-register" to="/register">
+                Register Now
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false">
+                  <path d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </Link>
             </div>
             <figure className="yfg-scripture">
               <blockquote>“You are light in the Lord.” Walk as children of light.</blockquote>
